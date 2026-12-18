@@ -1,5 +1,6 @@
 # Dependencies
 /node_modules
+/remotion-video/node_modules
 /.pnp
 .pnp.js
 
