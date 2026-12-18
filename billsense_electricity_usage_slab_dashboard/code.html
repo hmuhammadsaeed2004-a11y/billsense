@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BillSense — Electricity Usage &amp; Slab Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#DD622E',
+        'terracotta-soft': '#FFEDE7',
+        'warm-amber': '#E2955F',
+        'warm-taupe': '#C9B6A2',
+        'espresso': '#623B30',
+        'canvas-cream': '#F2ECE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'light-primary': '#A33802',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C4501D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#8C4F1F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDAC74',
+        'light-on-secondary-container': '#773E0E',
+        'light-tertiary': '#006384',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007EA6',
+        'light-on-tertiary-container': '#FBFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2ECE6',
+        'light-on-background': '#050303',
+        'light-surface': '#F2ECE6',
+        'light-surface-dim': '#DFD9D3',
+        'light-surface-bright': '#FFF8F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3ED',
+        'light-surface-container': '#F3EDE7',
+        'light-surface-container-high': '#EDE7E1',
+        'light-surface-container-highest': '#E7E1DC',
+        'light-on-surface': '#050303',
+        'light-surface-variant': '#FCDCD0',
+        'light-on-surface-variant': '#58423A',
+        'light-outline': '#8B7168',
+        'light-outline-variant': '#E2D9D0',
+        'light-inverse-surface': '#1D1B18',
+        'light-inverse-on-surface': '#F6F0EA',
+        'light-inverse-primary': '#FFB59A',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5A1B00',
+        'dark-primary-container': '#E96B36',
+        'dark-on-primary-container': '#3F1100',
+        'dark-secondary': '#FFB786',
+        'dark-on-secondary': '#502400',
+        'dark-secondary-container': '#723A0A',
+        'dark-on-secondary-container': '#F6A66F',
+        'dark-tertiary': '#73D1FF',
+        'dark-on-tertiary': '#003548',
+        'dark-tertiary-container': '#1F9BCA',
+        'dark-on-tertiary-container': '#002432',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#151310',
+        'dark-on-background': '#E7E1DC',
+        'dark-surface': '#151310',
+        'dark-surface-dim': '#151310',
+        'dark-surface-bright': '#3B3935',
+        'dark-surface-container-lowest': '#100E0B',
+        'dark-surface-container-low': '#1D1B18',
+        'dark-surface-container': '#211F1C',
+        'dark-surface-container-high': '#2C2A26',
+        'dark-surface-container-highest': '#373431',
+        'dark-on-surface': '#E7E1DC',
+        'dark-surface-variant': '#58423A',
+        'dark-on-surface-variant': '#DFC0B5',
+        'dark-outline': '#A68B81',
+        'dark-outline-variant': '#58423A',
+        'dark-inverse-surface': '#E7E1DC',
+        'dark-inverse-on-surface': '#32302C',
+        'dark-inverse-primary': '#A63B04',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-section">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-md overflow-hidden bg-light-inverse-surface border border-light-outline-variant shrink-0 flex items-center justify-center">
+            <img src="images/image_1.png" alt="BillSense Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface leading-tight" data-design-text-token="headline-md">BillSense</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AI Tariff Analyzer</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1.5">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#upload-bill" onclick="openUploadModal(event)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload Bill</span>
+          </a>
+          <a href="#slab-alerts" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Slab Alerts</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+          <a href="#appliance-plan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">energy_savings_leaf</span>
+            <span data-design-text-token="label-lg">Appliance Plan</span>
+          </a>
+          <a href="#bill-history" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Bill History</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile Card -->
+      <div class="pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-terracotta-soft text-light-primary font-label text-label-md flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md">TM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Tariq Mahmood</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">LESCO · Lahore</span>
+            </div>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Log out" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header Bar -->
+      <header class="px-page-margin py-gutter-lg border-b border-light-outline-variant bg-light-surface flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 id="page-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Electricity Usage &amp; Slab Dashboard</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Household Meter #4419-LESCO · Protected Domestic Tariff Monitor</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Month Filter Dropdown -->
+          <div class="relative">
+            <label for="month-select" class="sr-only">Filter by month</label>
+            <select id="month-select" onchange="handleMonthChange(this.value)" class="appearance-none bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT pl-3.5 pr-9 py-2 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary cursor-pointer">
+              <option value="dec-2026" selected>December 2026</option>
+              <option value="nov-2026">November 2026</option>
+              <option value="oct-2026">October 2026</option>
+              <option value="sep-2026">September 2026</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+          </div>
+
+          <!-- Language Switcher: EN | اردو -->
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center p-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+            <button id="lang-en" type="button" onclick="setLang(&#39;en&#39;)" class="px-3 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+            <button id="lang-ur" type="button" onclick="setLang(&#39;ur&#39;)" class="px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">اردو</span>
+            </button>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openUploadModal(event)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Upload New Bill</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="p-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- 1. Top KPI Cards Row (4 cards) -->
+        <section aria-label="Key Electricity Metrics" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- KPI 1: Current Units Consumed -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Current Units Consumed</h2>
+              <span class="w-9 h-9 rounded-DEFAULT bg-terracotta-soft text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1.5">
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums leading-none" data-design-text-token="display-lg">184 kWh</p>
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-terracotta" aria-hidden="true">trending_up</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">+12% vs last month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 2: Estimated Bill -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Estimated Bill</h2>
+              <span class="w-9 h-9 rounded-DEFAULT bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1.5">
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums leading-none" data-design-text-token="display-lg">Rs. 6,420</p>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container px-2 py-0.5 rounded-sm" data-design-text-token="mono-sm">Tariff Slab: Under 200</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 3: Units Left Before Next Slab -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Units Left Before Next Slab</h2>
+              <span class="w-9 h-9 rounded-DEFAULT bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums leading-tight" data-design-text-token="headline-lg">16 kWh remaining</p>
+              <div>
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Near 200 kWh Limit</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 4: Potential Monthly Savings -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Potential Monthly Savings</h2>
+              <span class="w-9 h-9 rounded-DEFAULT bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">savings</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p class="font-headline text-display-lg text-success tabular-nums leading-none" data-design-text-token="display-lg">Rs. 1,850</p>
+              <div>
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">With AI Appliance Plan</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 2. Main Analytics Section (60% / 40% 2-column grid) -->
+        <section aria-label="Tariff Slab Analytics and AI Savings Plan" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left (60% -> 7/12 cols): Tariff Slab Progress & Monthly Usage Trend -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] flex flex-col justify-between gap-gutter-xl">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tariff Slab Progress &amp; Monthly Usage Trend</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Protected 0–200 kWh domestic slab threshold &amp; 6-month consumption history</p>
+              </div>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-terracotta-soft text-light-primary tabular-nums" data-design-text-token="mono-sm">Limit: 200 kWh</span>
+            </header>
+
+            <!-- Slab-Limit Progress Gauge + Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg">
+              <!-- Semi-Circular SVG Gauge -->
+              <div class="md:col-span-5 flex flex-col items-center justify-center">
+                <svg viewBox="0 0 220 130" class="w-full max-w-[220px]" aria-label="Tariff slab gauge: 184 out of 200 kWh used">
+                  <defs>
+                    <linearGradient id="slabGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#E2955F"></stop>
+                      <stop offset="65%" stop-color="#DD622E"></stop>
+                      <stop offset="100%" stop-color="#A33802"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Track Arc -->
+                  <path d="M 24 110 A 86 86 0 0 1 196 110" fill="none" stroke="#E7E1DC" stroke-width="16" stroke-linecap="round"></path>
+                  <!-- Active Progress Arc (92% of 180deg = 165.6deg) -->
+                  <path d="M 24 110 A 86 86 0 0 1 193.3 88.4" fill="none" stroke="url(#slabGaugeGrad)" stroke-width="16" stroke-linecap="round"></path>
+                  <!-- Center Value -->
+                  <text x="110" y="88" text-anchor="middle" fill="#050303" font-family="Alata, sans-serif" font-size="28" font-weight="400">184</text>
+                  <text x="110" y="108" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="500">of 200 kWh</text>
+                  <!-- Min/Max Labels -->
+                  <text x="20" y="126" text-anchor="start" fill="#58423A" font-family="Source Code Pro, monospace" font-size="11">0</text>
+                  <text x="200" y="126" text-anchor="end" fill="#58423A" font-family="Source Code Pro, monospace" font-size="11">200</text>
+                </svg>
+              </div>
+
+              <!-- Gauge Metrics & Slab Impact -->
+              <div class="md:col-span-7 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Slab Utilization</span>
+                  <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">92% Used</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-highest overflow-hidden">
+                  <div class="h-full rounded-full bg-terracotta" style="width: 92%;"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div class="p-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                    <span class="block font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Current Rate</span>
+                    <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Rs. 22.90 / kWh</span>
+                  </div>
+                  <div class="p-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                    <span class="block font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Next Slab (201+)</span>
+                    <span class="font-title text-title-md text-danger tabular-nums" data-design-text-token="title-md">Rs. 34.26 / kWh</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6-Month Bar & Line Trend Chart -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">6-Month Usage Trend (Jul – Dec 2026)</span>
+                <div class="flex items-center gap-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-terracotta inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Monthly kWh</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                    <span class="w-3 border-t-2 border-dashed border-espresso inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">200 kWh Cap</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Crisp SVG Bar + Line Chart -->
+              <div class="w-full pt-2">
+                <svg viewBox="0 0 600 185" class="w-full h-auto overflow-visible" aria-label="6-month electricity usage bar and trend chart">
+                  <!-- Horizontal Gridlines -->
+                  <line x1="40" y1="20" x2="585" y2="20" stroke="#E7E1DC" stroke-width="1"></line>
+                  <line x1="40" y1="60" x2="585" y2="60" stroke="#E7E1DC" stroke-width="1"></line>
+                  <line x1="40" y1="100" x2="585" y2="100" stroke="#E7E1DC" stroke-width="1"></line>
+                  <line x1="40" y1="140" x2="585" y2="140" stroke="#E2D9D0" stroke-width="1"></line>
+
+                  <!-- Y-axis Labels -->
+                  <text x="32" y="24" text-anchor="end" fill="#58423A" font-family="Source Code Pro, monospace" font-size="11">250</text>
+                  <text x="32" y="64" text-anchor="end" fill="#58423A" font-family="Source Code Pro, monospace" font-size="11">200</text>
+                  <text x="32" y="104" text-anchor="end" fill="#58423A" font-family="Source Code Pro, monospace" font-size="11">150</text>
+                  <text x="32" y="144" text-anchor="end" fill="#58423A" font-family="Source Code Pro, monospace" font-size="11">100</text>
+
+                  <!-- 200 kWh Threshold Dashed Line -->
+                  <line x1="40" y1="60" x2="585" y2="60" stroke="#623B30" stroke-width="1.5" stroke-dasharray="5 4"></line>
+
+                  <!-- Bars (scale: 100=140px, 250=20px => 0.8px per kWh above 100, base y=155 for 0-ish visual) -->
+                  <!-- Jul: 142 kWh (y=106, h=49) -->
+                  <rect x="68" y="106" width="38" height="49" rx="8" fill="#E2955F" opacity="0.65"></rect>
+                  <text x="87" y="99" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">142</text>
+                  <text x="87" y="174" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="12">Jul</text>
+
+                  <!-- Aug: 168 kWh (y=85, h=70) -->
+                  <rect x="158" y="85" width="38" height="70" rx="8" fill="#E2955F" opacity="0.8"></rect>
+                  <text x="177" y="78" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">168</text>
+                  <text x="177" y="174" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="12">Aug</text>
+
+                  <!-- Sep: 196 kWh (y=63, h=92) -->
+                  <rect x="248" y="63" width="38" height="92" rx="8" fill="#DD622E" opacity="0.85"></rect>
+                  <text x="267" y="56" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">196</text>
+                  <text x="267" y="174" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="12">Sep</text>
+
+                  <!-- Oct: 214 kWh (Crossed 200! y=49, h=106) -->
+                  <rect x="338" y="49" width="38" height="106" rx="8" fill="#B91C1C" opacity="0.85"></rect>
+                  <text x="357" y="42" text-anchor="middle" fill="#B91C1C" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">214</text>
+                  <text x="357" y="174" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="12">Oct</text>
+
+                  <!-- Nov: 164 kWh (y=89, h=66) -->
+                  <rect x="428" y="89" width="38" height="66" rx="8" fill="#E2955F" opacity="0.8"></rect>
+                  <text x="447" y="82" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">164</text>
+                  <text x="447" y="174" text-anchor="middle" fill="#58423A" font-family="Instrument Sans, sans-serif" font-size="12">Nov</text>
+
+                  <!-- Dec: 184 kWh (Active month! y=73, h=82) -->
+                  <rect x="518" y="73" width="38" height="82" rx="8" fill="#DD622E"></rect>
+                  <text x="537" y="66" text-anchor="middle" fill="#050303" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">184</text>
+                  <text x="537" y="174" text-anchor="middle" fill="#050303" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Dec</text>
+
+                  <!-- Trend Line Overlay -->
+                  <polyline points="87,106 177,85 267,63 357,49 447,89 537,73" fill="none" stroke="#623B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <circle cx="87" cy="106" r="3.5" fill="#FFFFFF" stroke="#623B30" stroke-width="2"></circle>
+                  <circle cx="177" cy="85" r="3.5" fill="#FFFFFF" stroke="#623B30" stroke-width="2"></circle>
+                  <circle cx="267" cy="63" r="3.5" fill="#FFFFFF" stroke="#623B30" stroke-width="2"></circle>
+                  <circle cx="357" cy="49" r="3.5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"></circle>
+                  <circle cx="447" cy="89" r="3.5" fill="#FFFFFF" stroke="#623B30" stroke-width="2"></circle>
+                  <circle cx="537" cy="73" r="4.5" fill="#DD622E" stroke="#FFFFFF" stroke-width="2"></circle>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right (40% -> 5/12 cols): AI Appliance Savings Plan -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="xl:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Appliance Savings Plan</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Actionable shifts to keep December under 200 kWh</p>
+                </div>
+                <span class="w-9 h-9 rounded-DEFAULT bg-terracotta-soft text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                </span>
+              </header>
+
+              <!-- Amber Slab-Warning Banner -->
+              <div class="flex items-start gap-3 p-3.5 rounded-md bg-warning-container border border-warm-amber text-on-warning-container">
+                <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Slab Threshold Warning (16 kWh left)</span>
+                  <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+                    Crossing 200 kWh upgrades your tariff to Non-Protected, adding ~Rs. 2,140 to this month&#39;s bill.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Structured AI Tips -->
+              <div class="flex flex-col gap-2.5">
+                <!-- Tip 1 -->
+                <div class="flex items-center justify-between gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-warm-taupe transition-colors duration-state-change">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ac_unit</span>
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Reduce AC by 1 hr/day</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Set inverter to 26°C after 11 PM</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap tabular-nums shrink-0" data-design-text-token="label-sm">Save 30 kWh</span>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="flex items-center justify-between gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-warm-taupe transition-colors duration-state-change">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">iron</span>
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Shift Ironing off-peak</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Avoid 6 PM – 10 PM peak window</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap tabular-nums shrink-0" data-design-text-token="label-sm">Save Rs. 450</span>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="flex items-center justify-between gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-warm-taupe transition-colors duration-state-change">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Run Water Pump in morning</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">7 AM – 9 AM off-peak tariff</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap tabular-nums shrink-0" data-design-text-token="label-sm">Save 14 kWh</span>
+                </div>
+
+                <!-- Tip 4 -->
+                <div class="flex items-center justify-between gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-warm-taupe transition-colors duration-state-change">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">power_off</span>
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Unplug idle Microwave &amp; TV</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cut standby phantom load</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap tabular-nums shrink-0" data-design-text-token="label-sm">Save Rs. 280</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Summary -->
+            <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Projected Month-End</span>
+                <span class="font-title text-title-md text-success tabular-nums" data-design-text-token="title-md">140 kWh · Safe Protected Slab</span>
+              </div>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;AI Appliance Plan reminders enabled for evening peak hours.&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Set Peak Alerts</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- 3. Bottom Table: Recent Bills & AI Breakdown -->
+        <section aria-label="Recent Bills and AI Breakdown" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-[0_2px_10px_rgba(5,3,3,0.03)] overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Recent Bills &amp; AI Breakdown</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Historical LESCO utility statements with tariff slab classification</p>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Showing last 5 billing cycles</span>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="py-3 px-gutter-xl font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Month</span>
+                  </th>
+                  <th scope="col" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Provider</span>
+                  </th>
+                  <th scope="col" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Units (kWh)</span>
+                  </th>
+                  <th scope="col" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Slab Status</span>
+                  </th>
+                  <th scope="col" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Total Bill</span>
+                  </th>
+                  <th scope="col" class="py-3 px-gutter-xl font-label text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <!-- Row 1: December 2026 -->
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-gutter-xl font-title text-title-md text-light-on-surface">
+                    <span data-design-text-token="title-md">December 2026</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">LESCO</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">184 kWh</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <!-- COMPONENT: badge-warning -->
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Near Limit</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="title-md">Rs. 6,420</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-xl text-right">
+                    <button type="button" onclick="openDetailModal(&#39;December 2026&#39;, &#39;LESCO&#39;, &#39;184 kWh&#39;, &#39;Near Limit&#39;, &#39;Rs. 6,420&#39;, &#39;16 kWh below the 200 kWh Protected Slab cap. Shift ironing and water pump off-peak to avoid a Rs. 2,140 jump.&#39;)" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: November 2026 -->
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-gutter-xl font-title text-title-md text-light-on-surface">
+                    <span data-design-text-token="title-md">November 2026</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">LESCO</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">164 kWh</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <!-- COMPONENT: badge-success -->
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Safe</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="title-md">Rs. 5,310</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-xl text-right">
+                    <button type="button" onclick="openDetailModal(&#39;November 2026&#39;, &#39;LESCO&#39;, &#39;164 kWh&#39;, &#39;Safe&#39;, &#39;Rs. 5,310&#39;, &#39;Well within the 200 kWh Protected Slab. Reduced cooling load saved Rs. 4,530 compared to October.&#39;)" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: October 2026 -->
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-gutter-xl font-title text-title-md text-light-on-surface">
+                    <span data-design-text-token="title-md">October 2026</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">LESCO</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">214 kWh</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <!-- COMPONENT: badge-error -->
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Crossed</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="title-md">Rs. 9,840</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-xl text-right">
+                    <button type="button" onclick="openDetailModal(&#39;October 2026&#39;, &#39;LESCO&#39;, &#39;214 kWh&#39;, &#39;Crossed&#39;, &#39;Rs. 9,840&#39;, &#39;Crossed the 200 kWh threshold by 14 units due to afternoon AC usage, triggering Non-Protected slab rates.&#39;)" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: September 2026 -->
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-gutter-xl font-title text-title-md text-light-on-surface">
+                    <span data-design-text-token="title-md">September 2026</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">LESCO</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">196 kWh</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <!-- COMPONENT: badge-warning -->
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Near Limit</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="title-md">Rs. 6,890</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-xl text-right">
+                    <button type="button" onclick="openDetailModal(&#39;September 2026&#39;, &#39;LESCO&#39;, &#39;196 kWh&#39;, &#39;Near Limit&#39;, &#39;Rs. 6,890&#39;, &#39;Finished 4 kWh under the 200 kWh ceiling, preserving the Protected Slab rate for the billing cycle.&#39;)" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: August 2026 -->
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-gutter-xl font-title text-title-md text-light-on-surface">
+                    <span data-design-text-token="title-md">August 2026</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">LESCO</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-body text-body-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">168 kWh</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <!-- COMPONENT: badge-success -->
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Safe</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="title-md">Rs. 5,480</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-xl text-right">
+                    <button type="button" onclick="openDetailModal(&#39;August 2026&#39;, &#39;LESCO&#39;, &#39;168 kWh&#39;, &#39;Safe&#39;, &#39;Rs. 5,480&#39;, &#39;Balanced off-peak appliance scheduling kept usage 32 kWh below the slab threshold.&#39;)" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightweight Bill Detail Modal -->
+  <div id="detail-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-md w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-month" class="font-headline text-headline-md text-light-on-surface">December 2026</h3>
+        <button type="button" onclick="closeDetailModal()" aria-label="Close modal" class="w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 bg-light-surface-container-low p-3.5 rounded-lg border border-light-outline-variant">
+        <div>
+          <span class="block font-body text-body-sm text-light-on-surface-variant">Units Consumed</span>
+          <span id="modal-units" class="font-title text-title-md text-light-on-surface tabular-nums">184 kWh</span>
+        </div>
+        <div>
+          <span class="block font-body text-body-sm text-light-on-surface-variant">Total Bill</span>
+          <span id="modal-bill" class="font-title text-title-md text-light-on-surface tabular-nums">Rs. 6,420</span>
+        </div>
+      </div>
+      <p id="modal-summary" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight Upload Bill Modal -->
+  <div id="upload-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-md w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-light-on-surface">Upload New LESCO Bill</h3>
+        <button type="button" onclick="closeUploadModal()" aria-label="Close modal" class="w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="border-2 border-dashed border-warm-taupe rounded-lg p-6 text-center bg-light-surface-container-low flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-[32px] text-light-primary" aria-hidden="true">cloud_upload</span>
+        <p class="font-title text-title-md text-light-on-surface">Drop your bill PDF or photo here</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Supports LESCO, MEPCO, IESCO &amp; K-Electric</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeUploadModal()" class="px-4 py-2 rounded-DEFAULT border border-light-outline-variant text-light-on-surface font-label text-label-md">Cancel</button>
+        <button type="button" onclick="closeUploadModal(); showToast(&#39;Bill queued for AI slab analysis.&#39;)" class="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">Analyze Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md shadow-lg"></div>
+
+  <script>
+    function setLang(lang) {
+      const enBtn = document.getElementById('lang-en');
+      const urBtn = document.getElementById('lang-ur');
+      const title = document.getElementById('page-title');
+      if (lang === 'ur') {
+        urBtn.className = 'px-3 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm transition-colors duration-state-change';
+        enBtn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        title.textContent = 'بجلی کے استعمال اور سلیب کا ڈیش بورڈ';
+      } else {
+        enBtn.className = 'px-3 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm transition-colors duration-state-change';
+        urBtn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        title.textContent = 'Electricity Usage & Slab Dashboard';
+      }
+    }
+
+    function openDetailModal(month, provider, units, status, bill, summary) {
+      document.getElementById('modal-month').textContent = month + ' · ' + provider;
+      document.getElementById('modal-units').textContent = units;
+      document.getElementById('modal-bill').textContent = bill;
+      document.getElementById('modal-summary').textContent = summary;
+      document.getElementById('detail-modal').hidden = false;
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').hidden = true;
+    }
+
+    function openUploadModal(e) {
+      if (e) e.preventDefault();
+      document.getElementById('upload-modal').hidden = false;
+    }
+
+    function closeUploadModal() {
+      document.getElementById('upload-modal').hidden = true;
+    }
+
+    function handleMonthChange(val) {
+      showToast('Viewing tariff analytics for ' + val.toUpperCase().replace('-', ' '));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+  </script>
+
+
+</body></html>

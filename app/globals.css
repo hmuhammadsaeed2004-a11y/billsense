@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-alata: 'Alata';
+  --font-instrument-sans: 'Instrument Sans';
+  --font-source-code-pro: 'Source Code Pro';
+  --font-noto-nastaliq: 'Noto Nastaliq Urdu';
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F2ECE6;
+    color: #050303;
+    font-family: var(--font-instrument-sans), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.rtl-text {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-noto-nastaliq), var(--font-instrument-sans), sans-serif;
+  line-height: 1.9;
+}
