@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   Bell,
+  ShieldCheck,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { getTranslations } from '@/lib/i18n';
@@ -39,11 +40,14 @@ export default function AppShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
+  const isAdmin = user?.role === 'admin';
+
   const navItems = [
     { href: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
     { href: '/upload', label: t.nav.upload, icon: Upload },
     { href: '/history', label: t.nav.history, icon: ReceiptText, badge: alertCount > 0 ? alertCount : null },
     { href: '/settings', label: t.nav.settings, icon: Settings },
+    ...(isAdmin ? [{ href: '/admin', label: 'Admin Panel', icon: ShieldCheck }] : []),
   ];
 
   async function handleLogout() {
@@ -131,9 +135,16 @@ export default function AppShell({
                 {getInitials(user?.name || 'BS')}
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-title text-title-md text-light-on-surface truncate">
-                  {user?.name || 'Household User'}
-                </span>
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="font-title text-title-md text-light-on-surface truncate">
+                    {user?.name || 'Household User'}
+                  </span>
+                  {isAdmin && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-terracotta-soft text-light-primary font-label text-[10px] leading-none uppercase tracking-wide shrink-0">
+                      Admin
+                    </span>
+                  )}
+                </div>
                 <span className="font-body text-body-sm text-light-on-surface-variant truncate">
                   {[user?.provider || 'LESCO', user?.city || 'Pakistan'].filter(Boolean).join(' · ')}
                 </span>

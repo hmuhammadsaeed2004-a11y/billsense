@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, UserPlus } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { ErrorBanner } from '@/components/ErrorBanner';
 import { UTILITY_PROVIDERS } from '@/lib/tariff';
 
@@ -44,7 +45,8 @@ export default function RegisterPage() {
       if (!res.ok) {
         throw new Error(data.error || 'Registration failed. Please check your details.');
       }
-      router.push('/dashboard');
+      const target = data.user?.role === 'admin' ? '/admin' : '/dashboard';
+      router.push(target);
       router.refresh();
     } catch (err) {
       setError(err.message || 'Unable to create account right now.');
@@ -71,6 +73,16 @@ export default function RegisterPage() {
           </div>
 
           <ErrorBanner message={error} onDismiss={() => setError('')} />
+
+          <GoogleSignInButton label="Continue with Google" />
+
+          <div className="relative flex items-center justify-center">
+            <div className="w-full border-t border-light-outline-variant" />
+            <span className="px-3 bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+              or register with email
+            </span>
+            <div className="w-full border-t border-light-outline-variant" />
+          </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">

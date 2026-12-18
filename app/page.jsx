@@ -46,6 +46,9 @@ const PROVIDERS = ['LESCO', 'MEPCO', 'K-Electric', 'IESCO', 'GEPCO', 'FESCO', 'P
 
 export default async function LandingPage() {
   const session = await getSessionUser();
+  const isAdmin = session?.role === 'admin';
+  const primaryAuthHref = isAdmin ? '/admin' : '/dashboard';
+  const primaryAuthLabel = isAdmin ? 'Admin Panel' : 'Go to Dashboard';
 
   return (
     <div className="min-h-screen bg-light-surface text-light-on-surface flex flex-col">
@@ -68,20 +71,30 @@ export default async function LandingPage() {
 
           <div className="flex items-center gap-2.5">
             {session ? (
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
-              >
-                <span>Open Dashboard</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <>
+                {isAdmin && (
+                  <Link
+                    href="/dashboard"
+                    className="hidden sm:inline-flex items-center px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors"
+                  >
+                    Go to Dashboard
+                  </Link>
+                )}
+                <Link
+                  href={primaryAuthHref}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+                >
+                  <span>{primaryAuthLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </>
             ) : (
               <>
                 <Link
                   href="/login"
                   className="px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors"
                 >
-                  Log in
+                  Sign In
                 </Link>
                 <Link
                   href="/register"
@@ -121,19 +134,39 @@ export default async function LandingPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href={session ? '/upload' : '/register'}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
-                >
-                  <span>{session ? 'Analyze a Bill Now' : 'Create Free Account'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href={session ? '/dashboard' : '/login'}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors"
-                >
-                  <span>{session ? 'Go to Dashboard' : 'Log in to Dashboard'}</span>
-                </Link>
+                {session ? (
+                  <>
+                    <Link
+                      href={primaryAuthHref}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
+                    >
+                      <span>{primaryAuthLabel}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/upload"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors"
+                    >
+                      <span>Upload &amp; Analyze Bill</span>
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/register"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
+                    >
+                      <span>Get Started</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors"
+                    >
+                      <span>Sign In</span>
+                    </Link>
+                  </>
+                )}
               </div>
 
               {/* Supported Utilities Strip */}
@@ -340,11 +373,11 @@ export default async function LandingPage() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={session ? '/dashboard' : '/register'}
+                href={session ? primaryAuthHref : '/register'}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-DEFAULT bg-terracotta text-white font-label text-label-lg hover:bg-light-primary-container transition-colors"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>{session ? 'Go to Dashboard' : 'Get Started Free'}</span>
+                <span>{session ? primaryAuthLabel : 'Get Started Free'}</span>
               </Link>
             </div>
           </div>

@@ -2,7 +2,12 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/db';
 import User from '@/models/User';
 import { loginSchema } from '@/lib/validators';
-import { verifyPassword, signSessionToken, buildSessionCookie } from '@/lib/auth';
+import {
+  verifyPassword,
+  signSessionToken,
+  buildSessionCookie,
+  resolveUserRole,
+} from '@/lib/auth';
 
 export async function POST(request) {
   try {
@@ -28,15 +33,33 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });
     }
 
+    if (!user.passwordHash) {
+      return NextResponse.json(
+        {
+          error:
+            'This account was created with Google Sign-In. Please use "Continue with Google" to sign in.',
+        },
+        { status: 401 }
+      );
+    }
+
     const isMatch = await verifyPassword(password, user.passwordHash);
     if (!isMatch) {
       return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });
+    }
+
+    // Auto-promote to admin if email matches ADMIN_EMAIL
+    const effectiveRole = resolveUserRole(user.email, user.role);
+    if (user.role !== effectiveRole) {
+      user.role = effectiveRole;
+      await user.save();
     }
 
     const token = await signSessionToken({
       id: user._id.toString(),
       email: user.email,
       name: user.name,
+      role: effectiveRole,
     });
 
     const response = NextResponse.json({
@@ -44,6 +67,7 @@ export async function POST(request) {
         id: user._id.toString(),
         name: user.name,
         email: user.email,
+        role: effectiveRole,
         provider: user.provider,
         city: user.city,
         meterNumber: user.meterNumber,

@@ -5,17 +5,31 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2, LogIn } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { ErrorBanner } from '@/components/ErrorBanner';
+
+const OAUTH_ERROR_MESSAGES = {
+  google_not_configured:
+    'Google Sign-In is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to your environment variables.',
+  google_cancelled: 'Google Sign-In was cancelled. You can try again or sign in with email.',
+  google_state_mismatch: 'Security verification failed during Google Sign-In. Please try again.',
+  google_token_failed: 'Could not complete Google authentication. Please try again.',
+  google_profile_failed: 'Unable to retrieve your Google account profile. Please try again.',
+  google_auth_failed: 'Google Sign-In failed unexpectedly. Please try again.',
+};
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = searchParams.get('next') || '/dashboard';
+  const requestedNext = searchParams.get('next');
+  const oauthErrorCode = searchParams.get('error');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(
+    oauthErrorCode ? OAUTH_ERROR_MESSAGES[oauthErrorCode] || 'Authentication failed.' : ''
+  );
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -31,7 +45,14 @@ function LoginForm() {
       if (!res.ok) {
         throw new Error(data.error || 'Login failed. Please check your credentials.');
       }
-      const safeTarget = nextPath.startsWith('/') ? nextPath : '/dashboard';
+
+      const isAdmin = data.user?.role === 'admin';
+      const defaultTarget = isAdmin ? '/admin' : '/dashboard';
+      const safeTarget =
+        requestedNext && requestedNext.startsWith('/') && (!requestedNext.startsWith('/admin') || isAdmin)
+          ? requestedNext
+          : defaultTarget;
+
       router.push(safeTarget);
       router.refresh();
     } catch (err) {
@@ -57,6 +78,16 @@ function LoginForm() {
           </div>
 
           <ErrorBanner message={error} onDismiss={() => setError('')} />
+
+          <GoogleSignInButton label="Continue with Google" />
+
+          <div className="relative flex items-center justify-center">
+            <div className="w-full border-t border-light-outline-variant" />
+            <span className="px-3 bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+              or sign in with email
+            </span>
+            <div className="w-full border-t border-light-outline-variant" />
+          </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">

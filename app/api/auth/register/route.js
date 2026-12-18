@@ -2,7 +2,12 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/db';
 import User from '@/models/User';
 import { registerSchema } from '@/lib/validators';
-import { hashPassword, signSessionToken, buildSessionCookie } from '@/lib/auth';
+import {
+  hashPassword,
+  signSessionToken,
+  buildSessionCookie,
+  resolveUserRole,
+} from '@/lib/auth';
 
 export async function POST(request) {
   try {
@@ -34,10 +39,13 @@ export async function POST(request) {
     }
 
     const passwordHash = await hashPassword(password);
+    const role = resolveUserRole(email, 'user');
+
     const user = await User.create({
       name,
       email,
       passwordHash,
+      role,
       provider,
       city,
     });
@@ -46,6 +54,7 @@ export async function POST(request) {
       id: user._id.toString(),
       email: user.email,
       name: user.name,
+      role: user.role,
     });
 
     const response = NextResponse.json(
@@ -54,6 +63,7 @@ export async function POST(request) {
           id: user._id.toString(),
           name: user.name,
           email: user.email,
+          role: user.role,
           provider: user.provider,
           city: user.city,
           meterNumber: user.meterNumber,

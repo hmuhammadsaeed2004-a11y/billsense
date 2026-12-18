@@ -19,8 +19,19 @@ const UserSchema = new mongoose.Schema(
     },
     passwordHash: {
       type: String,
-      required: true,
+      required: false,
       select: false,
+    },
+    role: {
+      type: String,
+      enum: ['user', 'admin'],
+      default: 'user',
+      index: true,
+    },
+    googleId: {
+      type: String,
+      sparse: true,
+      index: true,
     },
     provider: {
       type: String,

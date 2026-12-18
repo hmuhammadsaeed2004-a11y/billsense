@@ -20,6 +20,10 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/billsense?
 AUTH_SECRET=your-32-character-random-secret
 AI_API_KEY=your-google-gemini-api-key
 AI_MODEL=gemini-2.5-flash
+ADMIN_EMAIL=admin@billsense.app
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your-google-oauth-client-id
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
 ```
 
 ## Getting Started
